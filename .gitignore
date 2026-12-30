@@ -14,3 +14,20 @@ build-derived/
 
 # Local helper project (unrelated npm package)
 .mimocode/
+
+# Local configuration and worker state. Keep the example and schema tracked.
+openclaw-widget.json
+sub2api-balance.json
+sub2api-widget-data.json
+sub2api-refresh-status.json
+sub2api-refresh-worker.lock
+sub2api-refresh-worker.log
+sub2api-refresh-worker.log.1
+sub2api-refresh-launchd.out.log
+sub2api-refresh-launchd.err.log
+sub2api-clickup-outbox.json
+sub2api-clickup-receipts.json
+sub2api-clickup-test-result.json
+
+# Python test and helper bytecode
+__pycache__/
