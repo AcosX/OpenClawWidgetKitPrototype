@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenClaw Widget configuration v1",
+  "description": "Recommended authoring format for new configurations. Legacy flat files use the Swift compatibility decoder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "accounts"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adminBaseURL", "adminToken"],
+      "properties": {
+        "adminBaseURL": { "$ref": "#/$defs/origin" },
+        "adminToken": { "$ref": "#/$defs/nonblank" }
+      }
+    },
+    "bridge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseURL"],
+      "properties": {
+        "baseURL": { "$ref": "#/$defs/origin" },
+        "token": { "$ref": "#/$defs/nonblank" }
+      }
+    },
+    "accounts": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Use distinct names and account IDs. The worker selects entries in array order up to behavior.maxAccounts.",
+      "items": { "$ref": "#/$defs/account" }
+    },
+    "clickup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apiKey", "workspaceId", "channelId"],
+      "properties": {
+        "apiKey": { "$ref": "#/$defs/nonblank" },
+        "workspaceId": { "$ref": "#/$defs/nonblank" },
+        "channelId": { "$ref": "#/$defs/nonblank" },
+        "channelName": { "type": "string" }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": { "$ref": "#/$defs/httpURL" }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "refreshIntervalSeconds": { "type": "integer", "minimum": 60, "default": 60 },
+        "maxAccounts": { "type": "integer", "minimum": 1, "maximum": 8, "default": 2 }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "accounts": { "contains": { "not": { "required": ["baseURL", "apiKey"] } } }
+    }
+  },
+  "then": { "required": ["backend"] },
+  "$defs": {
+    "nonblank": { "type": "string", "pattern": "\\S" },
+    "origin": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^/?#@\\s]+/?$"
+    },
+    "httpURL": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^/?#@\\s]+(?:[/?#][^\\s]*)?$"
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonblank" },
+        "accountID": { "type": "integer", "minimum": 1 },
+        "searchName": { "$ref": "#/$defs/nonblank" },
+        "displayName": { "type": "string" },
+        "abbreviation": { "type": "string" },
+        "baseURL": { "$ref": "#/$defs/httpURL" },
+        "apiKey": { "$ref": "#/$defs/nonblank" }
+      },
+      "dependentRequired": {
+        "baseURL": ["apiKey"],
+        "apiKey": ["baseURL"]
+      },
+      "not": { "required": ["accountID", "baseURL"] }
+    }
+  }
+}

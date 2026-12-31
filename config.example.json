@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "backend": {
     "adminBaseURL": "https://your-sub2api.example.invalid",
-    "adminToken": "REPLACE_WITH_YOUR_LOCAL_TOKEN"
+    "adminToken": "x"
   },
   "bridge": {
     "baseURL": "https://your-openclaw.example.invalid",
-    "token": "REPLACE_WITH_YOUR_BRIDGE_TOKEN"
+    "token": "x"
   },
   "accounts": [
     {
